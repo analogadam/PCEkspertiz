@@ -39,6 +39,8 @@ Manifest `asInvoker`. Yönetici değilse `App.Elevate()` uygulamayı `runas` ve 
 Notlar:
 - SSD ömrü: Samsung'da 177, 231, 233; diğerlerinde 231, 202, 233, 177 sırası. 1–100 dışındaki normalize değer kullanılmaz (0 dahil); geçerli öznitelik kalmazsa ömür "okunamadı" olur.
 - 241 birimi: HDD, Samsung, 246 ve 5×10⁶'dan büyük ham değerlerde LBA; Intel'de 32 MiB; kalanında GiB. Sezgisel olduğundan arayüzde "yaklaşık" yazar.
+- Toshiba/KIOXIA SATA SSD'de 241'in birimi doğrulanmadı (KIOXIA-EXCERIA SATA SSD: GiB sayınca 240 TB yazma ömrünü aşan rakam çıkıyor); değer gösterilmez, "birimi belirsiz" yazılır. Bu model ömür (231 vb.) ve sektör (5, 197, 198) özniteliklerini de bildirmez; yalnız 9, 12, 167, 168, 169, 173, 192, 194, 241 gelir.
+- SMART tablosu okunduğu halde eksik kalan alan "disk bildirmiyor" (`Fmt.Missing`), tablo hiç okunamadıysa "okunamadı" yazılır.
 - Çalışma saati 300.000'i aşarsa birim bilinmiyor sayılır.
 - SATA'da WMI `Wear = 0` "bildirilmedi" kabul edilir, %100 sağlık gösterilmez.
 - USB, SD, sanal disk ve depolama havuzu `External` sayılır.
@@ -54,7 +56,7 @@ Tek yer `Core/Judge.cs`; kullanıcıya dönük tablo `KULLANIM.md` içindedir. �
 - Bekleyen sektör > 10 veya yeniden atanmış > 100: Sorunlu.
 - SMART ön arıza özniteliği üretici sınırına inmişse: Sorunlu.
 - NVMe yedek blok, üretici sınırının altındaysa: Sorunlu.
-- Ömür yüzdesi bildirmeyen SATA SSD: Dikkat.
+- Ömür yüzdesi bildirmeyen SATA SSD: Dikkat. Sektör sayaçları da yoksa "hata sayaçları temiz" denmez.
 - Kayıp tam %0 iken döngü 100'den çoksa: Dikkat (pil gerçek kapasiteyi bildirmiyor olabilir).
 - Dizüstünde pil algılanmazsa: Dikkat. Masaüstünde "Pil yok" olur, sayaçlara katılmaz.
 

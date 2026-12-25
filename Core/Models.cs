@@ -39,6 +39,8 @@ namespace PCEkspertiz.Core
         public int? TemperatureC;
         public double? WrittenBytes;
         public bool WrittenApprox;
+        /// <summary>Disk yazılan veriyi bildiriyor ama birimi bu modelde doğrulanmadı; yanlış rakam gösterilmez.</summary>
+        public bool WrittenUnitUnknown;
 
         // SATA sayaçları
         public long? Reallocated;

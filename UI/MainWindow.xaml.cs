@@ -211,21 +211,21 @@ namespace PCEkspertiz.UI
                     health.Children.Add(new TextBlock { Text = Fmt.Percent(d.HealthPercent.Value), FontSize = 30, FontWeight = FontWeights.SemiBold, Foreground = Pal.Of(v.Status), LineHeight = 36, LineStackingStrategy = LineStackingStrategy.BlockLineHeight });
                     health.Children.Add(Meter(d.HealthPercent.Value / 100.0, Pal.Of(v.Status), 4).Pad(0, 4));
                 }
-                else health.Children.Add(Pal.T(d.Kind == DiskKind.Hdd ? "HDD ömür yüzdesi bildirmez" : Fmt.Unread, 13, Pal.Muted, wrap: true).Pad(0, 2));
+                else health.Children.Add(Pal.T(d.Kind == DiskKind.Hdd ? "HDD ömür yüzdesi bildirmez" : Fmt.Missing(d), 13, Pal.Muted, wrap: true).Pad(0, 2));
                 row.Children.Add(health);
 
                 var u = new Grid();
                 for (int i = 0; i < 4; i++) u.ColumnDefinitions.Add(new ColumnDefinition { Width = Pal.Star(i == 0 ? 1.35 : 1) });
                 u.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto }); u.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-                u.Children.Add(Stat("Çalışma süresi", d.PowerOnHours.HasValue ? Fmt.Num(d.PowerOnHours.Value) + " saat" : Fmt.Unread, d.PowerOnHours.HasValue ? Fmt.HoursAsDays(d.PowerOnHours.Value) : null).At(0));
-                u.Children.Add(Stat("Açılma sayısı", Fmt.NumOr(d.PowerCycles)).At(1));
-                u.Children.Add(Stat("Yazılan veri", Fmt.Written(d.WrittenBytes), d.WrittenApprox && d.WrittenBytes.HasValue ? "yaklaşık" : null).At(2));
-                u.Children.Add(Stat("Sıcaklık", d.TemperatureC.HasValue ? d.TemperatureC + " °C" : Fmt.Unread).At(3));
+                u.Children.Add(Stat("Çalışma süresi", d.PowerOnHours.HasValue ? Fmt.Num(d.PowerOnHours.Value) + " saat" : Fmt.Missing(d), d.PowerOnHours.HasValue ? Fmt.HoursAsDays(d.PowerOnHours.Value) : null).At(0));
+                u.Children.Add(Stat("Açılma sayısı", Fmt.NumOr(d.PowerCycles, d)).At(1));
+                u.Children.Add(Stat("Yazılan veri", Fmt.Written(d), d.WrittenApprox && d.WrittenBytes.HasValue ? "yaklaşık" : null).At(2));
+                u.Children.Add(Stat("Sıcaklık", d.TemperatureC.HasValue ? d.TemperatureC + " °C" : Fmt.Missing(d)).At(3));
                 var errs = ReportHtml.ErrorRows(d);
                 for (int i = 0; i < errs.Count; i++)
                 {
                     var val = errs[i][1];
-                    bool alarm = val != "0" && val != "yok" && val != Fmt.Unread && errs[i][0] != "Ani kapanma";
+                    bool alarm = val != "0" && val != "yok" && val != Fmt.Unread && val != Fmt.NotReported && errs[i][0] != "Ani kapanma";
                     u.Children.Add(Stat(errs[i][0], val, null, alarm ? Pal.Caution : null).At(i, 1));
                 }
                 row.Children.Add(u.At(1));

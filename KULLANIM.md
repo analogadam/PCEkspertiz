@@ -38,6 +38,8 @@ Windows 10 veya 11 gerekir (1903 ve sonrası; .NET Framework 4.8 bu sürümlerde
 | ○ Bekliyor | Sizin yapmanız gereken adım kaldı |
 | – Veri yok | Değer okunamadı. **İyi demek değildir** |
 
+Bir alanda **disk bildirmiyor** yazıyorsa araç diski okumuştur ama disk o değeri hiç vermiyordur (bazı SATA SSD'ler ömür yüzdesini ya da sektör sayaçlarını bildirmez; örnek: KIOXIA Exceria SATA). **okunamadı** ise okumanın yapılamadığını gösterir; çoğu zaman yönetici izni verilmemiştir.
+
 ### Eşikler
 
 | Bölüm | İyi | Dikkat | Sorunlu |
@@ -58,7 +60,7 @@ Windows 10 veya 11 gerekir (1903 ve sonrası; .NET Framework 4.8 bu sürümlerde
 ## Bilmeniz gereken sınırlar
 
 - HDD'ler ömür yüzdesi bildirmez; HDD'de sektör sayaçlarına bakın.
-- SATA SSD'lerde "yazılan veri" yaklaşıktır, birimi üreticiye göre değişir.
+- SATA SSD'lerde "yazılan veri" yaklaşıktır, birimi üreticiye göre değişir. Birimi doğrulanamayan modellerde (Toshiba/KIOXIA SATA) yanlış rakam yerine "birimi belirsiz" yazılır; üreticinin kendi aracına bakın.
 - USB ile bağlı diskler (kendi belleğiniz dahil) listelenir ama değerlendirilmez.
 - Fn tuşu yazılımla algılanamaz, elle deneyin.
 - Ctrl+Alt+Del klavye testinde engellenemez; bu üç tuşa ayrı ayrı basın.

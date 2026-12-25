@@ -61,7 +61,10 @@ namespace PCEkspertiz.Core
                 {
                     v.Status = Status.Caution;
                     v.Summary = "Ömür yüzdesi bildirilmiyor";
-                    v.Reasons.Add("Hata sayaçları temiz ama disk ömür yüzdesini bildirmiyor; çalışma süresine ve yazılan veriye bakın");
+                    bool counters = d.Reallocated.HasValue || d.Pending.HasValue || d.Uncorrectable.HasValue;
+                    v.Reasons.Add(counters
+                        ? "Hata sayaçları temiz ama disk ömür yüzdesini bildirmiyor; çalışma süresine ve yazılan veriye bakın"
+                        : "Bu disk ömür yüzdesini ve sektör sayaçlarını bildirmiyor; çalışma süresine bakın, üreticinin kendi aracıyla doğrulayın");
                 }
                 else { v.Status = Status.NoData; v.Summary = "Sağlık verisi okunamadı"; }
             }

@@ -8,6 +8,14 @@ namespace PCEkspertiz.Core
     {
         public static readonly CultureInfo Tr = MakeCulture();
         public const string Unread = "okunamadı";
+        /// <summary>SMART tablosu okundu ama disk bu değeri hiç vermiyor.</summary>
+        public const string NotReported = "disk bildirmiyor";
+        public const string UnitUnknown = "birimi belirsiz";
+
+        /// <summary>Diskin eksik alanı: tablo okunduysa eksik olan diskin kendisidir, okuma değil.</summary>
+        public static string Missing(DiskInfo d) => d != null && d.SmartTableRead ? NotReported : Unread;
+        public static string NumOr(long? v, DiskInfo d) => v.HasValue ? Num(v.Value) : Missing(d);
+        public static string Written(DiskInfo d) => d.WrittenBytes.HasValue ? Written(d.WrittenBytes) : d.WrittenUnitUnknown ? UnitUnknown : Missing(d);
 
         static CultureInfo MakeCulture()
         {

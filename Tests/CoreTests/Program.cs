@@ -91,6 +91,14 @@ static class Program
         Eq("crucial 202", 85, Sata("CT500MX500SSD1", DiskKind.Ssd, Table((202, 0x30, 85, 15))).HealthPercent.Value);
         Eq("intel 32MiB", "33,6 TB", Fmt.Written(Sata("INTEL SSDSC2BB", DiskKind.Ssd, Table((233, 0x32, 98, 0), (241, 0x32, 100, 1_000_000))).WrittenBytes));
         Eq("kingston 231 + GB", "5,4 TB", Fmt.Written(Sata("KINGSTON SA400S37", DiskKind.Ssd, Table((231, 0, 90, 90), (241, 0, 100, 5000))).WrittenBytes));
+        // KIOXIA-EXCERIA SATA SSD (gerçek tablo): ömür ve sektör öznitelikleri yok, 241'in birimi belirsiz.
+        var kio = Sata("KIOXIA-EXCERIA SATA SSD", DiskKind.Ssd, Table((9, 0x12, 100, 7405), (12, 0x12, 100, 2456), (167, 0x22, 100, 0), (168, 0x12, 100, 0), (169, 0x03, 100, 0), (173, 0x12, 194, 0), (192, 0x12, 100, 123), (194, 0x23, 72, 0x00250010001C), (241, 0x32, 100, 404128)));
+        Eq("kioxia saat", 7405L, kio.PowerOnHours.Value); Eq("kioxia sıcaklık", 28, kio.TemperatureC.Value);
+        True("kioxia ömür uydurulmaz", kio.HealthPercent == null); True("kioxia yazılan gösterilmez", kio.WrittenBytes == null && kio.WrittenUnitUnknown);
+        Eq("kioxia yazılan metni", "birimi belirsiz", Fmt.Written(kio)); Eq("kioxia sektör metni", "disk bildirmiyor", Fmt.NumOr(kio.Reallocated, kio));
+        Eq("kioxia dikkat", Status.Caution, Judge.Disk(kio).Status); True("kioxia 'temiz' denmez", !Judge.Disk(kio).Reasons[0].Contains("temiz"));
+        True("kioxia rapor", ReportHtml.Build(new Snapshot { Disks = { kio } }).Contains("disk bildirmiyor"));
+        Eq("tablo okunmadıysa okunamadı", "okunamadı", Fmt.NumOr(null, new DiskInfo())); Eq("toshiba hdd yazılan sürer", "20,5 TB", Fmt.Written(Sata("TOSHIBA MQ01ABD100", DiskKind.Hdd, Table((241, 0, 100, 40_000_000_000)))));
         Eq("ömürsüz SSD dikkat", Status.Caution, Judge.Disk(Sata("X", DiskKind.Ssd, Table((5, 0x33, 100, 0)))).Status);
         True("ömür 0 okunamadı", Sata("X", DiskKind.Ssd, Table((231, 0, 0, 0))).HealthPercent == null); True("ömür 101+ okunamadı", Sata("X", DiskKind.Ssd, Table((202, 0, 200, 0))).HealthPercent == null);
         Eq("ömür 1 geçerli", 1, Sata("X", DiskKind.Ssd, Table((231, 0, 1, 0))).HealthPercent.Value); Eq("ömür 100 geçerli", 100, Sata("X", DiskKind.Ssd, Table((231, 0, 100, 0))).HealthPercent.Value);

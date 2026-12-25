@@ -101,6 +101,8 @@ namespace PCEkspertiz.Core
             var a = A(241);
             if (a == null && (model.StartsWith("CT") || model.Contains("CRUCIAL") || model.Contains("MICRON"))) a = A(246);
             if (a == null || a.Raw == 0) return;
+            // Toshiba/KIOXIA SATA SSD: 241'in birimi doğrulanmadı (GiB sayınca yazma ömrünü aşan rakam çıkıyor).
+            if (d.Kind != DiskKind.Hdd && (model.Contains("KIOXIA") || model.Contains("TOSHIBA"))) { d.WrittenUnitUnknown = true; return; }
             double raw = a.Raw;
             // 241'in birimi standart değil: çoğunda LBA (512 B), Intel'de 32 MiB, birçok SSD'de GB.
             if (d.Kind == DiskKind.Hdd || model.Contains("SAMSUNG") || a.Id == 246 || raw > 5e6) d.WrittenBytes = raw * 512;

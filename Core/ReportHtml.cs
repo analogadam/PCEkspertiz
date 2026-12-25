@@ -113,7 +113,7 @@ namespace PCEkspertiz.Core
                      .Append("%\"></i><span>Bugünkü kapasite ").Append(Fmt.Num(p.FullMwh.Value)).Append(" mWh</span></div>");
                 Table(b, BatteryRows(p, bt));
             }
-            b.Append("</section><footer>Değerler bilgisayarın kendi bildirimlerinden okunmuştur; “okunamadı” yazan alanlarda veri alınamamıştır.</footer></main></body></html>");
+            b.Append("</section><footer>Değerler bilgisayarın kendi bildirimlerinden okunmuştur; “okunamadı” yazan alanlarda veri alınamamıştır; “disk bildirmiyor” yazan alanları diskin kendisi vermemektedir.</footer></main></body></html>");
             return b.ToString();
         }
 
@@ -122,11 +122,11 @@ namespace PCEkspertiz.Core
         {
             var r = new List<string[]>
             {
-                new[] { "Sağlık", d.HealthPercent.HasValue ? Fmt.Percent(d.HealthPercent.Value) : d.Kind == DiskKind.Hdd ? "HDD ömür yüzdesi bildirmez" : Fmt.Unread },
-                new[] { "Çalışma süresi", d.PowerOnHours.HasValue ? Fmt.Num(d.PowerOnHours.Value) + " saat (" + Fmt.HoursAsDays(d.PowerOnHours.Value) + ")" : Fmt.Unread },
-                new[] { "Açılma sayısı", Fmt.NumOr(d.PowerCycles) },
-                new[] { "Sıcaklık", d.TemperatureC.HasValue ? d.TemperatureC + " °C" : Fmt.Unread },
-                new[] { "Toplam yazılan veri", (d.WrittenApprox && d.WrittenBytes.HasValue ? "yaklaşık " : "") + Fmt.Written(d.WrittenBytes) }
+                new[] { "Sağlık", d.HealthPercent.HasValue ? Fmt.Percent(d.HealthPercent.Value) : d.Kind == DiskKind.Hdd ? "HDD ömür yüzdesi bildirmez" : Fmt.Missing(d) },
+                new[] { "Çalışma süresi", d.PowerOnHours.HasValue ? Fmt.Num(d.PowerOnHours.Value) + " saat (" + Fmt.HoursAsDays(d.PowerOnHours.Value) + ")" : Fmt.Missing(d) },
+                new[] { "Açılma sayısı", Fmt.NumOr(d.PowerCycles, d) },
+                new[] { "Sıcaklık", d.TemperatureC.HasValue ? d.TemperatureC + " °C" : Fmt.Missing(d) },
+                new[] { "Toplam yazılan veri", (d.WrittenApprox && d.WrittenBytes.HasValue ? "yaklaşık " : "") + Fmt.Written(d) }
             };
             r.AddRange(ErrorRows(d));
             r.Add(new[] { "Kaynak", d.Sources.Count > 0 ? string.Join(" + ", d.Sources) : d.ReadNote ?? Fmt.Unread });
@@ -144,9 +144,9 @@ namespace PCEkspertiz.Core
             }
             else
             {
-                r.Add(new[] { "Yeniden atanmış sektör", Fmt.NumOr(d.Reallocated) });
-                r.Add(new[] { "Bekleyen sektör", Fmt.NumOr(d.Pending) });
-                r.Add(new[] { "Düzeltilemeyen sektör", Fmt.NumOr(d.Uncorrectable) });
+                r.Add(new[] { "Yeniden atanmış sektör", Fmt.NumOr(d.Reallocated, d) });
+                r.Add(new[] { "Bekleyen sektör", Fmt.NumOr(d.Pending, d) });
+                r.Add(new[] { "Düzeltilemeyen sektör", Fmt.NumOr(d.Uncorrectable, d) });
             }
             return r;
         }
