@@ -55,3 +55,7 @@ C# WPF, .NET Framework 4.8, AnyCPU, **NuGet paketi yok**; çıktı tek exe. Veri
 - Exe imzasızdır; SmartScreen uyarısında "Ek bilgi" → "Yine de çalıştır" seçilir.
 - Değerler bilgisayarın kendi bildirdikleridir; kötü niyetle değiştirilmiş disk ya da ekran kartı yazılımı saptanamaz.
 - Yük altında ısınma, fan, hoparlör, kamera, Wi-Fi ve menteşe ayrıca kontrol edilmelidir.
+
+## Lisans
+
+[MIT](LICENSE)
