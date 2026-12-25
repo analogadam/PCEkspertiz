@@ -58,4 +58,4 @@ C# WPF, .NET Framework 4.8, AnyCPU, **NuGet paketi yok**; çıktı tek exe. Veri
 
 ## Lisans
 
-[MIT](LICENSE)
+[PolyForm Noncommercial 1.0.0](LICENSE): kişisel ve ticari olmayan kullanım, inceleme ve değiştirme serbesttir. **Ticari kullanım yasaktır**; ticari kullanım için izin almak gerekir.
