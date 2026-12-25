@@ -37,7 +37,7 @@ Ayrıntılı adımlar, eşik tablosu ve bilinen sınırlar: [KULLANIM.md](KULLAN
 
 ## Testler
 
-- **252 otomatik test** (`Tests/CoreTests`): SMART ve NVMe ayrıştırıcıları, ilan eşleştirme, eşikler, klavye düzeni ve kancası, HTML rapor.
+- **263 otomatik test** (`Tests/CoreTests`): SMART ve NVMe ayrıştırıcıları, ilan eşleştirme, eşikler, klavye düzeni ve kancası, HTML rapor.
 - **Görünmez arayüz sınaması** (`docs/goruntu-al.sh`): panel, dar ekran, piksel testi ve gerçek klavye kancasıyla tam test akışı pencere açmadan çalıştırılır.
 
 ```
