@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>CoreTests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\Core\*.cs" LinkBase="Core" />
+    <Compile Include="..\..\Probe\KeyboardHook.cs" LinkBase="Probe" />
+  </ItemGroup>
+</Project>

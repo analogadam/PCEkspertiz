@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+*.user
+# Derleme çıktısı; exe Releases sayfasından dağıtılır
+Uygulama/
+# Geliştirme bilgisayarının gerçek donanım bilgilerini içerir
+docs/goruntuler/gercek.*
+docs/goruntuler/klavye-sinama.png
+*.hata.txt
